@@ -1,0 +1,44 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: 'DEV'
+
+# One code base (baselined from TEST_PROD_DB.DCM_PROD) deployed to every environment.
+targets:
+  DEV:
+    account_identifier: XULSWQX-HE38995
+    project_name: 'TEST_DEV_DB.PUBLIC.DCM_PROJECT_DEV'
+    project_owner: ACCOUNTADMIN
+    templating_config: 'DEV'
+  QA:
+    account_identifier: XULSWQX-HE38995
+    project_name: 'TEST_QA_DB.PUBLIC.DCM_PROJECT_QA'
+    project_owner: ACCOUNTADMIN
+    templating_config: 'QA'
+  UAT:
+    account_identifier: XULSWQX-HE38995
+    project_name: 'TEST_UAT_DB.PUBLIC.DCM_PROJECT_UAT'
+    project_owner: ACCOUNTADMIN
+    templating_config: 'UAT'
+  PROD:
+    account_identifier: XULSWQX-HE38995
+    project_name: 'TEST_PROD_DB.PUBLIC.DCM_PROJECT_PROD'
+    project_owner: ACCOUNTADMIN
+    templating_config: 'PROD'
+
+templating:
+  defaults:
+    db: 'TEST_DEV_DB'
+    schema: 'DCM_DEV'
+  configurations:
+    DEV:
+      db: 'TEST_DEV_DB'
+      schema: 'DCM_DEV'
+    QA:
+      db: 'TEST_QA_DB'
+      schema: 'DCM_QA'
+    UAT:
+      db: 'TEST_UAT_DB'
+      schema: 'DCM_UAT'
+    PROD:
+      db: 'TEST_PROD_DB'
+      schema: 'DCM_PROD'
